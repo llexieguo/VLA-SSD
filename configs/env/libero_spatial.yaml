@@ -1,0 +1,24 @@
+env_type: libero
+task_suite_name: libero_spatial
+total_num_envs: null
+auto_reset: false
+ignore_terminations: false
+max_steps_per_rollout_epoch: 240
+max_episode_steps: 240
+use_rel_reward: true
+use_step_penalty: false
+reward_coef: 1.0
+reset_gripper_open: true
+is_eval: false
+seed: 0
+group_size: 1
+use_fixed_reset_state_ids: true
+use_ordered_reset_state_ids: false
+specific_reset_id: null
+video_cfg:
+  save_video: true
+  info_on_video: true
+  video_base_dir: ${runner.logger.log_path}/video/train
+init_params:
+  camera_heights: 256
+  camera_widths: 256

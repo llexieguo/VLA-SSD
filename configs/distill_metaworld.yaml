@@ -1,0 +1,79 @@
+# Generic editable template.
+defaults:
+- model/pi0_5@actor.model
+- hybrid_engines/fsdp@actor.fsdp_config
+- _self_
+- override hydra/job_logging: stdout
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+cluster:
+  num_nodes: 1
+  component_placement:
+    actor,env,rollout: all
+runner:
+  task_type: sft
+  logger:
+    log_path: <path>
+    project_name: VLA-SSD
+    experiment_name: distill_metaworld
+    logger_backends:
+    - tensorboard
+  max_epochs: -1
+  max_steps: 10000
+  val_check_interval: -1
+  save_interval: 1000
+data:
+  train_data_paths: <path>
+actor:
+  group_name: ActorGroup
+  training_backend: fsdp
+  micro_batch_size: 2
+  global_batch_size: 32
+  seed: 0
+  model:
+    precision: null
+    model_path: <path>
+    num_action_chunks: 5
+    add_value_head: false
+    openpi:
+      config_name: pi05_metaworld
+      train_expert_only: true
+    flowmap:
+      objective_family: itoflowmap
+      mfm_loss: lagrangian
+      flow_map_steps: 1
+      flow_map_warmup_steps: 0
+      flow_map_anneal_end_step: 0
+      flow_map_esd_weight: 1.0
+      flow_map_endpoint_ratio: 0.25
+      ito_bm_basis: kl
+      ito_num_modes: 5
+      ito_sigma_max: 0.1
+      ito_sigma_warmup_steps: 0
+    openpi_data:
+      norm_stats_path: <path>
+  optim:
+    lr: 1.0e-05
+    adam_beta1: 0.9
+    adam_beta2: 0.95
+    adam_eps: 1.0e-08
+    weight_decay: 1.0e-10
+    clip_grad: 1.0
+    lr_scheduler: cosine
+    min_lr_rate: 0.1
+    lr_warmup_steps: 500
+    total_training_steps: 10000
+  fsdp_config:
+    strategy: fsdp2
+    sharding_strategy: no_shard
+    use_orig_params: false
+    gradient_checkpointing: false
+    wrap_policy:
+      transformer_layer_cls_to_wrap: []
+    reshard_after_forward: false
+    mixed_precision:
+      param_dtype: null
+      reduce_dtype: null
+      buffer_dtype: null

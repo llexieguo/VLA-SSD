@@ -1,0 +1,29 @@
+defaults:
+  - model/openvla_oft@model
+  - override hydra/job_logging: stdout
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  searchpath:
+    - file://${oc.env:REPO_PATH}/examples/embodiment/config
+
+convertor:
+  save_path: <path>
+  merge_lora_weighs: True
+
+  ckpt_path: <path>
+  # Cast saved weights to this dtype (bf16, fp16, fp32, ...). null keeps checkpoint dtypes.
+  torch_dtype: null
+
+# Override the default values in model/openvla_oft
+model:
+  model_type: "openvla_oft"
+  model_path: "<path>"
+
+  unnorm_key: bridge_orig
+  is_lora: True
+  lora_rank: 32
+  lora_path: <path>
+  max_prompt_length: 30
