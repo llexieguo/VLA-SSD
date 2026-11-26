@@ -57,7 +57,10 @@ Built on [RLinf](https://github.com/RLinf/RLinf) and [OpenPI](https://github.com
 ## Citation
 
 ```bibtex
-@misc{vlassd,
-  title = {Stochastic Self-Distillation for Flow-Based Vision-Language-Action Models}
+@article{guo2026stochastic,
+  title={Stochastic Self-Distillation for Flow-Based Vision-Language-Action Models},
+  author={Guo, Jingru and Russo, Alessandra and Bose, Joey and Ziakas, Christos},
+  journal={arXiv preprint arXiv:2611.20460},
+  year={2026}
 }
 ```
